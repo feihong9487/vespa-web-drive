@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>VESPA 開車</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:#26292d;overflow:hidden;font-family:"Segoe UI","Microsoft JhengHei UI",sans-serif;color:#f3f4f5}
+[hidden]{display:none!important}
+#c{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none}
+.b{background:#1d2023;border-radius:6px;font-variant-numeric:tabular-nums}
+#top{position:fixed;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:22px;padding:7px 20px}
+#clock,#score{font-size:30px;font-weight:600}
+#clock{min-width:72px;text-align:center}
+#clock:empty{display:none}
+#phase{font-size:15px;color:#b9bec4}
+#bot{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:26px;padding:10px 22px;align-items:baseline;white-space:nowrap}
+#bot span{font-size:13px;color:#b9bec4;margin-right:8px}
+#bot b{font-size:21px;font-weight:600}
+#state.ok{color:#4fd672}
+#menu{position:fixed;top:14px;left:14px;display:flex;gap:6px}
+#right{position:fixed;top:14px;right:14px;display:flex;gap:6px}
+#menu .seg{display:flex;align-items:center}
+.seg span{font-size:13px;color:#b9bec4;padding:0 6px 0 12px}
+button{font:inherit;font-size:14px;color:#f3f4f5;background:#1d2023;border:0;border-radius:6px;padding:9px 14px;cursor:pointer;white-space:nowrap}
+button:hover{background:#30353a}
+button.on{background:#f0c01c;color:#17181a}
+button:focus-visible{outline:2px solid #f0c01c;outline-offset:2px}
+#perf{position:fixed;right:14px;bottom:16px;font-size:13px;color:#d5d8dc;display:flex;gap:12px;padding:7px 12px}
+#keys{position:fixed;right:14px;top:62px;padding:16px 20px;font-size:14px;line-height:1.95;display:grid;grid-template-columns:auto auto auto;column-gap:22px}
+#keys i{font-style:normal;color:#b9bec4}
+#end{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);padding:26px 40px;text-align:center}
+#endt{font-size:44px;font-weight:600}
+#endd{color:#b9bec4;margin:6px 0 18px}
+#load{position:fixed;inset:0;background:#26292d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:9}
+#load div{width:260px;height:4px;background:#3b4045}
+#bar{display:block;height:4px;width:0;background:#f0c01c}
+#touch{display:none}
+.t #touch{display:block}
+.stick{position:fixed;bottom:22px;width:132px;height:132px;border-radius:50%;background:rgba(29,32,35,.72);touch-action:none}
+.stick i{position:absolute;left:41px;top:41px;width:50px;height:50px;border-radius:50%;background:#d5d8dc}
+#sl{left:22px}#sr{right:22px}
+#fire{position:fixed;right:44px;bottom:170px;width:88px;height:88px;border-radius:50%;font-size:20px;font-weight:600;touch-action:none}
+#fire.ok{background:#4fd672;color:#10130f}
+.t #perf{bottom:auto;top:56px;right:10px;padding:4px 9px;font-size:12px}
+.t #full,.t #help,.t #keys{display:none}
+.t button{padding:7px 10px;font-size:13px}
+.t #menu{top:8px;left:8px;gap:4px;flex-wrap:wrap;max-width:46vw}.t #right{top:8px;right:8px;gap:4px}
+.t #top{top:8px;padding:3px 12px;gap:12px;left:auto;right:148px;transform:none}.t #clock,.t #score{font-size:20px}.t #clock{min-width:44px}.t #phase{font-size:13px}
+.t #bot{bottom:10px;padding:6px 14px;gap:14px}.t #bot b{font-size:15px}
+@media (max-width:640px){.t #top{top:96px;right:auto;left:12px}.t #bot{bottom:172px;left:12px;transform:none}.t #perf{top:96px}.t #menu{max-width:62vw}}
+</style>
+  <script type="module" crossorigin src="./assets/index-Bi0i-zy0.js"></script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="menu"><button data-m="free">自由練習</button><button data-m="auto">看 AUTO</button><button data-m="match">整場比賽</button><div class="seg b"><span>AUTO</span><button data-g="2">TIP2</button><button data-g="3">TIP3</button></div></div>
+<div id="top" class="b"><div id="phase"></div><div id="clock"></div><div id="score">0</div></div>
+<div id="right"><button id="cam">駕駛站</button><button id="res">4K</button><button id="full">全螢幕</button><button id="help">按鍵</button></div>
+<div id="keys" class="b" hidden>
+<i></i><i>PS 手把</i><i>鍵盤</i>
+<span>移動</span><span>左搖桿</span><span>W A S D</span>
+<span>轉向</span><span>右搖桿</span><span>Q E</span>
+<span>射球</span><span>按住 R2</span><span>按住空白鍵</span>
+<span>吐球</span><span>L1</span><span>X</span>
+<span>吸球</span><span>自動</span><span>自動</span>
+<span>慢速</span><span>搖桿推少</span><span>左 Shift</span>
+<span>換視角</span><span>△</span><span>C、滑鼠拖曳</span>
+<span>開始比賽</span><span>OPTIONS</span><span>M</span>
+<span>選 TIP2、TIP3</span><span></span><span>2、3</span>
+<span>重來</span><span>SHARE</span><span>R</span>
+</div>
+<div id="bot" class="b"><div><span>車上</span><b id="n">0 / 4</b></div><div><span>翻格</span><b id="tips">0</b></div><b id="state"></b></div>
+<div id="perf" class="b"><div id="fps"></div><div id="px"></div></div>
+<div id="touch"><div class="stick" id="sl"><i></i></div><div class="stick" id="sr"><i></i></div><button id="fire">射</button></div>
+<div id="end" class="b" hidden><div id="endt"></div><div id="endd"></div><button id="again">再來一場</button></div>
+<div id="load"><span id="pct">0%</span><div><i id="bar"></i></div></div>
+</body>
+</html>
