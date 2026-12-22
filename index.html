@@ -35,7 +35,11 @@ button:focus-visible{outline:2px solid #f0c01c;outline-offset:2px}
 #endt{font-size:44px;font-weight:600}
 #endd{color:#b9bec4;margin:6px 0 18px}
 #load{position:fixed;inset:0;background:#26292d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:9}
-#load div{width:260px;height:4px;background:#3b4045}
+#prog{display:flex;flex-direction:column;align-items:center;gap:14px}
+#load .track{width:260px;height:4px;background:#3b4045}
+#err{max-width:520px;padding:0 24px;line-height:1.8;color:#d5d8dc;-webkit-user-select:text;user-select:text}
+#err b{display:block;font-size:22px;color:#f3f4f5;margin-bottom:10px}
+#err code{background:#1d2023;padding:2px 7px;border-radius:4px;color:#f0c01c;word-break:break-word}
 #bar{display:block;height:4px;width:0;background:#f0c01c}
 @media (max-width:1180px){body:not(.t) #top{top:64px}}
 #touch{display:none}
@@ -53,7 +57,7 @@ button:focus-visible{outline:2px solid #f0c01c;outline-offset:2px}
 .t #bot{bottom:10px;padding:6px 14px;gap:14px}.t #bot b{font-size:15px}
 @media (max-width:640px){.t #top{top:96px;right:auto;left:12px}.t #bot{bottom:172px;left:12px;transform:none}.t #perf{top:96px}.t #menu{max-width:62vw}}
 </style>
-  <script type="module" crossorigin src="./assets/index-Bi0i-zy0.js"></script>
+  <script type="module" crossorigin src="./assets/index-CwpigUpz.js"></script>
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -77,6 +81,6 @@ button:focus-visible{outline:2px solid #f0c01c;outline-offset:2px}
 <div id="perf" class="b"><div id="fps"></div><div id="px"></div></div>
 <div id="touch"><div class="stick" id="sl"><i></i></div><div class="stick" id="sr"><i></i></div><button id="fire">射</button></div>
 <div id="end" class="b" hidden><div id="endt"></div><div id="endd"></div><button id="again">再來一場</button></div>
-<div id="load"><span id="pct">0%</span><div><i id="bar"></i></div></div>
+<div id="load"><div id="prog"><span id="pct">啟動中…</span><div class="track"><i id="bar"></i></div></div><div id="err" hidden><b></b><div></div></div></div>
 </body>
 </html>
